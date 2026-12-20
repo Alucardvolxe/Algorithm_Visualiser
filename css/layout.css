@@ -1,0 +1,34 @@
+/*
+ * layout.css
+ * Purpose: App shell layout — header, sidebar nav, main grid (animation area +
+ *          side panels), and responsive breakpoints.
+ * Owner: Ansah
+ * Contract: none (pure presentation, no step-object knowledge).
+ *
+ * TODO(Ansah):
+ *  - Define grid-template-areas for header/sidebar/main on desktop
+ *  - Collapse sidebar into a top bar or drawer below a mobile breakpoint
+ *  - Size the animation area (#animation-area) responsively
+ *  - Coordinate panel placement with Ampoti (css/panels.css)
+ */
+
+.app-shell {
+  /* TODO: grid layout for header/sidebar/main */
+  display: grid;
+}
+
+.app-header {
+  /* TODO */
+}
+
+.app-sidebar {
+  /* TODO */
+}
+
+.app-main {
+  /* TODO */
+}
+
+@media (max-width: 768px) {
+  /* TODO: responsive breakpoint rules */
+}

@@ -1,0 +1,32 @@
+# CODEOWNERS
+# Placeholder usernames below — replace @github-username-* with real handles.
+# Keep in sync with docs/team-roles.md.
+
+/js/main.js                   @github-username-nortey
+/js/contract.md               @github-username-nortey
+/js/algorithms/graph/         @github-username-nortey
+
+/js/algorithms/sorting/bubble.js      @github-username-kakuackah
+/js/algorithms/sorting/selection.js   @github-username-kakuackah
+/js/algorithms/sorting/insertion.js   @github-username-kakuackah
+/js/algorithms/sorting/quick.js       @github-username-kakuackah
+
+/js/algorithms/sorting/merge.js       @github-username-barnes
+/js/algorithms/searching/             @github-username-barnes
+
+/js/engine/                   @github-username-dwomoh
+
+/js/renderers/                @github-username-akharei
+
+/css/base.css                 @github-username-ansah
+/css/layout.css               @github-username-ansah
+/index.html                   @github-username-ansah
+
+/js/ui/                       @github-username-ampoti
+/css/panels.css               @github-username-ampoti
+
+/js/content/                  @github-username-oteng
+
+/tests/                       @github-username-acheampong
+/docs/                        @github-username-acheampong
+/README.md                    @github-username-acheampong
