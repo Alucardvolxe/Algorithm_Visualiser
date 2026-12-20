@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!--
+  index.html
+  Purpose: App shell skeleton — header, sidebar nav, main area with
+           placeholders for animation, controls, stats, pseudocode and
+           explanation panels.
+  Owner: Ansah
+  Contract: none directly; placeholders here are filled by js/ui/* modules
+            which consume step objects as described in js/contract.md.
+
+  TODO(Ansah): no real styling beyond variables from css/base.css; leave
+  visual design to css/layout.css and css/panels.css.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Algorithm Visualiser</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/panels.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <h1>Algorithm Visualiser</h1>
+      <!-- TODO: theme toggle, team/about link -->
+    </header>
+
+    <nav class="app-sidebar" aria-label="Algorithm selection">
+      <!-- TODO: list of algorithms populated from js/algorithms/index.js -->
+      <ul id="algorithm-nav">
+        <!-- TODO(Ampoti/Oteng): algorithm nav items -->
+      </ul>
+    </nav>
+
+    <main class="app-main">
+      <section id="animation-area" aria-label="Algorithm animation">
+        <!-- TODO(Akharei): bar/cell/graph renderer mounts here -->
+      </section>
+
+      <section id="controls-panel" aria-label="Playback controls">
+        <!-- TODO(Ampoti): play, pause, step forward/back, reset, speed, data input -->
+      </section>
+
+      <section id="stats-panel" aria-label="Statistics">
+        <!-- TODO(Nortey): comparisons, swaps, time/space complexity -->
+      </section>
+
+      <section id="pseudocode-panel" aria-label="Pseudocode">
+        <!-- TODO(Ampoti): pseudocode lines with current-line highlight -->
+      </section>
+
+      <section id="explanation-panel" aria-label="Step explanation">
+        <!-- TODO(Ampoti): plain-language explanation of current step -->
+      </section>
+
+      <section id="compare-mode" aria-label="Compare algorithms" hidden>
+        <!-- TODO(Ampoti): side-by-side compare mode layout -->
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+/*
+ * panels.css
+ * Purpose: Styling for the controls bar, stats panel, pseudocode panel,
+ *          explanation panel and compare-mode layout.
+ * Owner: Ampoti
+ * Contract: none (pure presentation, no step-object knowledge).
+ *
+ * TODO(Ampoti):
+ *  - Style playback controls bar (#controls-panel) — play/pause/step/speed
+ *  - Style stats panel (#stats-panel) — comparisons/swaps/complexity readout
+ *  - Style pseudocode panel (#pseudocode-panel) — highlight current line
+ *  - Style explanation panel (#explanation-panel)
+ *  - Style compare-mode side-by-side layout (#compare-mode)
+ */
+
+.controls-panel {
+  /* TODO */
+}
+
+.stats-panel {
+  /* TODO */
+}
+
+.pseudocode-panel {
+  /* TODO */
+}
+
+.pseudocode-panel .current-line {
+  /* TODO: highlight style for active pseudocode line */
+}
+
+.explanation-panel {
+  /* TODO */
+}
+
+.compare-mode {
+  /* TODO */
+}
