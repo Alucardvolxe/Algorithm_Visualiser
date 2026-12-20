@@ -14,23 +14,35 @@
  */
 
 :root {
-  /* TODO: colour tokens */
+  /*  colour tokens */
   --color-bg: #ffffff;
   --color-fg: #111111;
   --color-accent: #4f46e5;
 
-  /* TODO: spacing tokens */
+  /* spacing tokens */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 1rem;
   --space-4: 1.5rem;
+
+ /* Bar states — names match step types in js/contract.md */
+  --bar-default: #64748b;
+  --bar-compare: #2563eb;
+  --bar-swap: #b45309;
+  --bar-sorted: #047857;
 }
 
 [data-theme="dark"] {
-  /* TODO: dark theme overrides */
+  /* Dark themes: same names, lighter values */
   --color-bg: #111111;
   --color-fg: #f5f5f5;
   --color-accent: #818cf8;
+
+  /* Bar States for dark theme */
+  --bar-default: #94a3b8;
+  --bar-compare: #60a5fa;
+  --bar-swap: #f59e0b;
+  --bar-sorted: #34d399;
 }
 
 *,
