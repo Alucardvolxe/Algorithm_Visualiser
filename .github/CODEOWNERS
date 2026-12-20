@@ -1,32 +1,32 @@
 # CODEOWNERS
-# Placeholder usernames below — replace @github-username-* with real handles.
-# Keep in sync with docs/team-roles.md.
+# Placeholder usernames (@github-username-*) remain for owners whose GitHub
+# handle isn't confirmed yet. Keep in sync with docs/team-roles.md.
 
-/js/main.js                   @github-username-nortey
-/js/contract.md               @github-username-nortey
-/js/algorithms/graph/         @github-username-nortey
+/js/main.js                   @Alucardvolxe
+/js/contract.md               @Alucardvolxe
+/js/algorithms/graph/         @Alucardvolxe
 
 /js/algorithms/sorting/bubble.js      @github-username-kakuackah
 /js/algorithms/sorting/selection.js   @github-username-kakuackah
 /js/algorithms/sorting/insertion.js   @github-username-kakuackah
 /js/algorithms/sorting/quick.js       @github-username-kakuackah
 
-/js/algorithms/sorting/merge.js       @github-username-barnes
-/js/algorithms/searching/             @github-username-barnes
+/js/algorithms/sorting/merge.js       @Orleans-Barnes
+/js/algorithms/searching/             @Orleans-Barnes
 
 /js/engine/                   @github-username-dwomoh
 
-/js/renderers/                @github-username-akharei
+/js/renderers/                @vakharei21
 
-/css/base.css                 @github-username-ansah
-/css/layout.css               @github-username-ansah
-/index.html                   @github-username-ansah
+/css/base.css                 @nanaabaansah282-dotcom
+/css/layout.css               @nanaabaansah282-dotcom
+/index.html                   @nanaabaansah282-dotcom
 
-/js/ui/                       @github-username-ampoti
-/css/panels.css               @github-username-ampoti
+/js/ui/                       @kinkaed
+/css/panels.css               @kinkaed
 
 /js/content/                  @github-username-oteng
 
-/tests/                       @github-username-acheampong
-/docs/                        @github-username-acheampong
-/README.md                    @github-username-acheampong
+/tests/                       @acheampongdaniel720
+/docs/                        @acheampongdaniel720
+/README.md                    @acheampongdaniel720
