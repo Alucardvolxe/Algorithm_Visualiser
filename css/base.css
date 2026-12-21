@@ -47,6 +47,10 @@
   --bar-sorted: #34d399;
 }
 
+[hidden]{
+  display:none !important;
+}
+
 *,
 *::before,
 *::after {
