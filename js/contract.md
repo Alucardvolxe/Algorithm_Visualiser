@@ -70,34 +70,65 @@ algorithm is mutating in place, otherwise earlier steps will appear to change re
 - **done** — the algorithm has finished.
   `{ type: "done", indices: [], array: [...], line: 16, text: "Sorting complete" }`
 
-## Proposed additions for data structures (DRAFT — not yet contract, see T54)
+## Data structure additions (T54 — decided)
 
 Data structure visualisations (array, stack, queue, priority queue, linked list,
-binary tree, hash map, hash set, hash table) need step types the contract above
-doesn't have yet. These are proposed, not final — T54 needs to land (team
-agreement + this file updated for real) before any data structure generator,
-renderer or content module relies on them.
+binary tree, hash map, hash set, hash table) use the step types below in addition
+to the ones above.
 
-- **dequeue** (proposed) — front item removed from a queue/priority queue.
-  `{ type: "dequeue", indices: ["B"], array: [], line: 8, text: "Dequeuing B" }`
+- **dequeue** — front item removed from a queue/priority queue.
+  `{ type: "dequeue", indices: [0], array: [...], line: 2, text: "Dequeuing 5 from the front" }`
 
-- **insert** (proposed) — a value/node/key-value pair added (array, linked list,
-  tree, hash map/set/table).
+- **insert** — a value/node/key-value pair added (array, linked list, tree,
+  hash map/set/table).
   `{ type: "insert", indices: [2], array: [...], line: 4, text: "Inserting 7 at index 2" }`
 
-- **remove** (proposed) — a value/node/key-value pair removed.
+- **remove** — a value/node/key-value pair removed.
   `{ type: "remove", indices: [2], array: [...], line: 6, text: "Removing index 2" }`
 
-- **traverse** (proposed) — visiting a node during a tree walk (in/pre/post-order).
-  Distinct from `visit`, which is for graph traversal over an arbitrary graph
-  shape rather than a tree.
-  `{ type: "traverse", indices: ["node-3"], array: [], line: 5, text: "Visiting node 3 (in-order)" }`
+- **traverse** — visiting a node during a tree walk (in/pre/post-order) or a
+  linked-list walk. Distinct from `visit`, which is reserved for graph traversal
+  over an arbitrary graph shape rather than a tree/list.
+  `{ type: "traverse", indices: [3], array: [...], line: 5, text: "Visiting node 3 (in-order)" }`
 
-- **collision** (proposed) — a hash map/set/table insert hit an occupied bucket.
-  `{ type: "collision", indices: [4], array: [], line: 7, text: "Bucket 4 occupied, probing next slot" }`
+- **collision** — a hash map/set/table insert landed on an already-occupied
+  bucket (this app resolves collisions by chaining, not open addressing).
+  `{ type: "collision", indices: [4], array: [...], line: 3, text: "Bucket 4 occupied, chaining the new entry" }`
 
-See T54 for the open question on whether `found`/`notFound` (already in the
-contract) are sufficient for hash lookups as-is.
+`found`/`notFound` (already in the contract) are reused as-is for hash
+lookups/removes that miss — no new step type needed for that case.
+
+### Generator API shape for data structures
+
+Unlike sorting/searching generators (`function* bubbleSort(inputArray)`), data
+structures are naturally interactive — a user pushes, pops, inserts, one
+operation at a time — not "run once to completion". Rather than invent a
+separate streaming/live-generator model, each data structure generator still
+yields a full step array up front (so the existing playback engine, step-back
+and compare mode all keep working unchanged), but takes a **list of
+operations** to replay rather than a single input:
+
+```js
+function* stack(initialItems, operations) {
+  // operations: [{ op: "push", value: 5 }, { op: "pop" }, ...]
+}
+```
+
+The UI collects a batch of operations (typed in or clicked one at a time) and
+re-runs the generator against the full history whenever a new operation is
+added. This keeps every generator a pure function of (initial state,
+operations) → steps, same as the sorting/searching generators are a pure
+function of (input) → steps.
+
+### Hash Map vs Hash Set vs Hash Table
+
+All three use the same bucket/chaining mechanics. Decision: **Hash Map and
+Hash Table are the same generator** (`hashTable` re-exports `hashMap`) — in
+practice "hash table" and "hash map" name the same structure, and
+maintaining two implementations would just be copy-paste drift. Hash Set is
+a distinct (smaller) generator that stores bare values instead of
+key/value pairs, but shares the same `hash(key, numBuckets)` helper so the
+bucket-index logic can't drift between the two.
 
 ## Notes
 
