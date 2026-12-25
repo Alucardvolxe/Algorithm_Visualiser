@@ -12,9 +12,8 @@
  *  - Style explanation panel (#explanation-panel)
  *  - Style compare-mode side-by-side layout (#compare-mode)
  *  - See T75: pseudocode panel needs a Pseudocode/Java/Python tab toggle
- *  - See T59: data structure renderer will need pointer/bucket visuals —
- *    coordinate with Akharei on shared class names (e.g. .ds-node,
- *    .ds-pointer, .ds-bucket) once that renderer exists
+ *
+ * The .ds-* rules below style js/renderers/dataStructureRenderer.js (T59).
  */
 
 .controls-panel {
@@ -39,4 +38,98 @@
 
 .compare-mode {
   /* TODO */
+}
+
+/* Data structure renderer (T59) */
+
+.ds-node {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.5em;
+  min-height: 2.5em;
+  margin: 0.25em;
+  padding: 0.25em 0.5em;
+  border: 2px solid #94a3b8;
+  border-radius: 6px;
+  position: relative;
+}
+
+.ds-node-label {
+  position: absolute;
+  top: -1.4em;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.75em;
+  white-space: nowrap;
+  color: #475569;
+}
+
+.ds-highlight-compare {
+  border-color: #2563eb;
+}
+.ds-highlight-insert {
+  border-color: #047857;
+}
+.ds-highlight-remove {
+  border-color: #b45309;
+}
+.ds-highlight-found {
+  border-color: #047857;
+  background: #ecfdf5;
+}
+.ds-highlight-collision {
+  border-color: #b91c1c;
+  background: #fef2f2;
+}
+
+@keyframes ds-shake {
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+.ds-shake {
+  animation: ds-shake 0.3s;
+}
+
+/* Tree layout */
+
+.ds-tree-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ds-tree-children {
+  display: flex;
+  gap: 1.5em;
+  padding-top: 0.5em;
+}
+.ds-tree-empty {
+  min-width: 2.5em;
+  min-height: 2.5em;
+  margin: 0.25em;
+  visibility: hidden;
+}
+.ds-tree-value {
+  border-color: #64748b;
+}
+
+/* Hash bucket rows */
+
+.ds-bucket-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.25em;
+}
+.ds-bucket-label {
+  min-width: 5em;
+  font-size: 0.85em;
+  color: #475569;
+}
+.ds-bucket-entry {
+  border-color: #94a3b8;
 }
