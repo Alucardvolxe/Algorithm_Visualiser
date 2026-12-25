@@ -11,6 +11,10 @@
  *  - Style pseudocode panel (#pseudocode-panel) — highlight current line
  *  - Style explanation panel (#explanation-panel)
  *  - Style compare-mode side-by-side layout (#compare-mode)
+ *  - See T75: pseudocode panel needs a Pseudocode/Java/Python tab toggle
+ *  - See T59: data structure renderer will need pointer/bucket visuals —
+ *    coordinate with Akharei on shared class names (e.g. .ds-node,
+ *    .ds-pointer, .ds-bucket) once that renderer exists
  */
 
 .controls-panel {
