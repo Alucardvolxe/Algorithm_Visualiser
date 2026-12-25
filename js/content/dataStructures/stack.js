@@ -2,26 +2,28 @@
  * stack.js (content)
  * Purpose: Display metadata for the stack structure — name, pseudocode
  *          lines, Java/Python code, complexity, description.
- * Owner: Oteng (see T60 for data structures, T74 for the Java/Python fields)
- * Contract: `pseudocode` line numbers must match the `line` field yielded
- *           by js/algorithms/dataStructures/stack.js (see js/contract.md).
- *
- * TODO(Oteng): write accurate pseudocode lines, Java/Python code, and fill
- *              in complexity and description once T54/T55 land.
+ * Owner: Nortey (see T60, T74)
+ * Contract: `pseudocode` line numbers match the `line` field yielded by
+ *           js/algorithms/dataStructures/stack.js (see js/contract.md).
  */
 
 export const stackContent = {
   name: "Stack",
   pseudocode: [
-    // TODO: one string per line
+    "Stack supports push and pop (LIFO: last in, first out)",
+    "push(v): items[top] = v; top++",
+    "pop(): top--; return items[top]",
+    "done",
   ],
   code: {
-    java: "", // TODO
-    python: "", // TODO
+    java: `Deque<Integer> stack = new ArrayDeque<>();
+stack.push(5);
+int top = stack.pop();`,
+    python: `stack = []
+stack.append(5)   # push
+top = stack.pop()  # pop`,
   },
-  complexity: {
-    time: "TODO (push/pop/peek O(1))",
-    space: "TODO",
-  },
-  description: "TODO: short description of stacks (LIFO)",
+  complexity: { time: "Push/pop/peek O(1)", space: "O(n)" },
+  description:
+    "Values go on and come off the same end, so the most recently pushed item is always the first one popped.",
 };
