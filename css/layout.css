@@ -13,20 +13,68 @@
  */
 
 .app-shell {
-  /* TODO: grid layout for header/sidebar/main */
   display: grid;
+  grid-template-areas: 
+  "header header"
+  "sidebar main";
+  grid-template-columns: 240px 1fr;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
 }
 
 .app-header {
-  /* TODO */
+  grid-area: header;
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-3);
 }
 
 .app-sidebar {
-  /* TODO */
+  grid-area: sidebar;
+  border-right: 1px solid var(--color-border);
+  padding: var(--space-3);
 }
 
 .app-main {
-  /* TODO */
+  grid-area: main;
+  padding: var(--space-3);
+  
+}
+
+.algorithm-view{
+  display:grid;
+  grid-template-areas: 
+  "animation code"
+  "animation explain"
+  "controls stats";
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr 1fr auto;
+  gap: var(--space-2);
+  height: 100%;
+}
+
+.home-view{
+  max-width: 65ch;
+  margin-inline: auto;
+}
+
+#animation-area{
+  grid-area: animation;
+}
+
+#pseudocode-panel{
+  grid-area: code;
+}
+
+#explanation-panel{
+  grid-area: explain;
+}
+
+#controls-panel{
+  grid-area: controls;
+}
+
+#stats-panel{
+  grid-area: stats;
 }
 
 @media (max-width: 768px) {

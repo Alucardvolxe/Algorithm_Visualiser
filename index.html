@@ -35,29 +35,51 @@
     </nav>
 
     <main class="app-main">
-      <section id="animation-area" aria-label="Algorithm animation">
-        <!-- TODO(Akharei): bar/cell/graph renderer mounts here -->
-      </section>
+      <div class="algorithm-view" id="algorithm-view" hidden>
+        <section id="animation-area" aria-label="Algorithm animation">
+          <!-- TODO(Akharei): bar/cell/graph renderer mounts here -->
+        </section>
 
-      <section id="controls-panel" aria-label="Playback controls">
-        <!-- TODO(Ampoti): play, pause, step forward/back, reset, speed, data input -->
-      </section>
+        <section id="controls-panel" aria-label="Playback controls">
+          <!-- TODO(Ampoti): play, pause, step forward/back, reset, speed, data input -->
+        </section>
 
-      <section id="stats-panel" aria-label="Statistics">
-        <!-- TODO(Nortey): comparisons, swaps, time/space complexity -->
-      </section>
+        <section id="stats-panel" aria-label="Statistics">
+          <!-- TODO(Nortey): comparisons, swaps, time/space complexity -->
+        </section>
 
-      <section id="pseudocode-panel" aria-label="Pseudocode">
-        <!-- TODO(Ampoti): pseudocode lines with current-line highlight -->
-      </section>
+        <section id="pseudocode-panel" aria-label="Pseudocode">
+          <!-- TODO(Ampoti): pseudocode lines with current-line highlight -->
+        </section>
 
-      <section id="explanation-panel" aria-label="Step explanation">
-        <!-- TODO(Ampoti): plain-language explanation of current step -->
-      </section>
+        <section id="explanation-panel" aria-label="Step explanation">
+          <!-- TODO(Ampoti): plain-language explanation of current step -->
+        </section>
+
+        
+      </div>
+
+      <div class="home-view">
+        <h2>Watch algorithm think, step by step</h2>
+        <p>Algorithms can be hard to understand from code alone. Here you can watch them work, one move at a time, with a plain explanation of every step.</p>
+        <h3>How it works</h3>
+        <ol>
+          <li>Choose an algorithm from the menu on the left.</li>
+          <li>Press play, or step through it one move at a time.</li>
+          <li>Read the explanation and watch the code highlight as it runs.</li>
+        </ol>
+        <h3>What you can explore</h3>
+        <ul>
+          <li><strong>Sorting:</strong> see how a jumbled list gets put in order.</li>
+          <li><strong>Searching:</strong> see how to find one item quickly</li>
+          <li><strong>Graphs:</strong> see how to explore a network of connected points.</li>
+        </ul>
+      </div>
 
       <section id="compare-mode" aria-label="Compare algorithms" hidden>
         <!-- TODO(Ampoti): side-by-side compare mode layout -->
       </section>
+
     </main>
   </div>
 
