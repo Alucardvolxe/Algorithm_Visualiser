@@ -10,6 +10,10 @@
  *  - Keep this list in sync as algorithms/content modules land
  *  - Decide whether to attach content metadata (name/pseudocode/complexity
  *    from js/content/*) here or keep that lookup separate
+ *  - See T54/T68: js/algorithms/dataStructures/ has its own registry
+ *    (dataStructureRegistry) for data structure generators. Not merged into
+ *    this one yet — decide at T68 whether to combine them or keep separate
+ *    given structures are operation-driven rather than run-to-completion.
  */
 
 import { bubbleSort } from "./sorting/bubble.js";

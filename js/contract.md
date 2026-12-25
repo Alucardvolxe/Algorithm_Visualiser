@@ -70,6 +70,35 @@ algorithm is mutating in place, otherwise earlier steps will appear to change re
 - **done** — the algorithm has finished.
   `{ type: "done", indices: [], array: [...], line: 16, text: "Sorting complete" }`
 
+## Proposed additions for data structures (DRAFT — not yet contract, see T54)
+
+Data structure visualisations (array, stack, queue, priority queue, linked list,
+binary tree, hash map, hash set, hash table) need step types the contract above
+doesn't have yet. These are proposed, not final — T54 needs to land (team
+agreement + this file updated for real) before any data structure generator,
+renderer or content module relies on them.
+
+- **dequeue** (proposed) — front item removed from a queue/priority queue.
+  `{ type: "dequeue", indices: ["B"], array: [], line: 8, text: "Dequeuing B" }`
+
+- **insert** (proposed) — a value/node/key-value pair added (array, linked list,
+  tree, hash map/set/table).
+  `{ type: "insert", indices: [2], array: [...], line: 4, text: "Inserting 7 at index 2" }`
+
+- **remove** (proposed) — a value/node/key-value pair removed.
+  `{ type: "remove", indices: [2], array: [...], line: 6, text: "Removing index 2" }`
+
+- **traverse** (proposed) — visiting a node during a tree walk (in/pre/post-order).
+  Distinct from `visit`, which is for graph traversal over an arbitrary graph
+  shape rather than a tree.
+  `{ type: "traverse", indices: ["node-3"], array: [], line: 5, text: "Visiting node 3 (in-order)" }`
+
+- **collision** (proposed) — a hash map/set/table insert hit an occupied bucket.
+  `{ type: "collision", indices: [4], array: [], line: 7, text: "Bucket 4 occupied, probing next slot" }`
+
+See T54 for the open question on whether `found`/`notFound` (already in the
+contract) are sufficient for hash lookups as-is.
+
 ## Notes
 
 - Graph steps may leave `array` as `[]` since there is no flat array state; the graph
