@@ -16,6 +16,10 @@ export const quickSortContent = {
   pseudocode: [
     // TODO: one string per line
   ],
+  code: {
+    java: "", // TODO(Oteng): see T74
+    python: "", // TODO(Oteng): see T74
+  },
   complexity: {
     time: "TODO",
     space: "TODO",

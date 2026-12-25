@@ -2,26 +2,48 @@
  * binaryTree.js (content)
  * Purpose: Display metadata for the binary tree structure — name,
  *          pseudocode lines, Java/Python code, complexity, description.
- * Owner: Oteng (see T60 for data structures, T74 for the Java/Python fields)
- * Contract: `pseudocode` line numbers must match the `line` field yielded
- *           by js/algorithms/dataStructures/binaryTree.js (see js/contract.md).
- *
- * TODO(Oteng): write accurate pseudocode lines, Java/Python code, and fill
- *              in complexity and description once T54/T58 land.
+ * Owner: Nortey (see T60, T74)
+ * Contract: `pseudocode` line numbers match the `line` field yielded by
+ *           js/algorithms/dataStructures/binaryTree.js (see js/contract.md).
  */
 
 export const binaryTreeContent = {
   name: "Binary Tree",
   pseudocode: [
-    // TODO: one string per line
+    "Binary search tree: left < node < right",
+    "insert(v) into an empty slot: create a new node",
+    "  compare v with the current node",
+    "  if v == current: already in the tree, stop",
+    "  if v < current: go left (insert here if empty)",
+    "  if v > current: go right (insert here if empty)",
+    "inorder(node): inorder(left), visit(node), inorder(right)",
+    "preorder(node): visit(node), preorder(left), preorder(right)",
+    "postorder(node): postorder(left), postorder(right), visit(node)",
+    "done",
   ],
   code: {
-    java: "", // TODO
-    python: "", // TODO
+    java: `class Node { int value; Node left, right; }
+
+Node insert(Node node, int v) {
+  if (node == null) return new Node(v);
+  if (v < node.value) node.left = insert(node.left, v);
+  else if (v > node.value) node.right = insert(node.right, v);
+  return node;
+}`,
+    python: `class Node:
+    def __init__(self, value, left=None, right=None):
+        self.value, self.left, self.right = value, left, right
+
+def insert(node, value):
+    if node is None:
+        return Node(value)
+    if value < node.value:
+        node.left = insert(node.left, value)
+    elif value > node.value:
+        node.right = insert(node.right, value)
+    return node`,
   },
-  complexity: {
-    time: "TODO (insert/search O(log n) average, O(n) worst case if unbalanced)",
-    space: "TODO",
-  },
-  description: "TODO: short description of binary search trees and the three traversal orders",
+  complexity: { time: "Insert/search O(log n) average, O(n) worst case (unbalanced)", space: "O(n)" },
+  description:
+    "Each node has at most two children; everything smaller goes left, everything larger goes right, so searching halves the remaining tree each step (when balanced).",
 };

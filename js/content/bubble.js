@@ -16,6 +16,10 @@ export const bubbleSortContent = {
   pseudocode: [
     // TODO: one string per line, index 0 unused or 1-based — decide convention with team
   ],
+  code: {
+    java: "", // TODO(Oteng): see T74
+    python: "", // TODO(Oteng): see T74
+  },
   complexity: {
     time: "TODO",
     space: "TODO",

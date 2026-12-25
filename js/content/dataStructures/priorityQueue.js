@@ -2,26 +2,32 @@
  * priorityQueue.js (content)
  * Purpose: Display metadata for the priority queue structure — name,
  *          pseudocode lines, Java/Python code, complexity, description.
- * Owner: Oteng (see T60 for data structures, T74 for the Java/Python fields)
- * Contract: `pseudocode` line numbers must match the `line` field yielded
- *           by js/algorithms/dataStructures/priorityQueue.js (see js/contract.md).
- *
- * TODO(Oteng): write accurate pseudocode lines, Java/Python code, and fill
- *              in complexity and description once T54/T70 land.
+ * Owner: Nortey (see T60, T74)
+ * Contract: `pseudocode` line numbers match the `line` field yielded by
+ *           js/algorithms/dataStructures/priorityQueue.js (see js/contract.md).
  */
 
 export const priorityQueueContent = {
   name: "Priority Queue",
   pseudocode: [
-    // TODO: one string per line
+    "Priority queue backed by a binary min-heap",
+    "insert(v): place v at the end of the array",
+    "  compare v with its parent",
+    "  if v < parent: swap them and repeat (sift up)",
+    "extractMin(): move the last item to the root, remove the last slot",
+    "  compare the root with its children",
+    "  if a child is smaller: swap and repeat (sift down)",
+    "done",
   ],
   code: {
-    java: "", // TODO
-    python: "", // TODO
+    java: `PriorityQueue<Integer> pq = new PriorityQueue<>();
+pq.add(5);           // insert
+int min = pq.poll();  // extractMin`,
+    python: `import heapq
+heap = []
+heapq.heappush(heap, 5)        # insert
+minimum = heapq.heappop(heap)   # extractMin`,
   },
-  complexity: {
-    time: "TODO (insert/extract O(log n) for a binary heap)",
-    space: "TODO",
-  },
-  description: "TODO: short description of priority queues",
+  complexity: { time: "Insert/extract O(log n), peek O(1)", space: "O(n)" },
+  description: "A heap-backed queue where the smallest (or largest) value always comes out first, not the oldest.",
 };

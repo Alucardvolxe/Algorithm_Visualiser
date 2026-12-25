@@ -2,27 +2,35 @@
  * hashMap.js (content)
  * Purpose: Display metadata for the hash map structure — name, pseudocode
  *          lines, Java/Python code, complexity, description.
- * Owner: Oteng (see T60 for data structures, T74 for the Java/Python fields)
- * Contract: `pseudocode` line numbers must match the `line` field yielded
- *           by js/algorithms/dataStructures/hashMap.js (see js/contract.md).
- *
- * TODO(Oteng): write accurate pseudocode lines, Java/Python code, and fill
- *              in complexity and description once T54/T71 land, including
- *              whichever collision strategy (chaining/probing) is chosen.
+ * Owner: Nortey (see T60, T74)
+ * Contract: `pseudocode` line numbers match the `line` field yielded by
+ *           js/algorithms/dataStructures/hashMap.js (see js/contract.md).
  */
 
 export const hashMapContent = {
   name: "Hash Map",
   pseudocode: [
-    // TODO: one string per line
+    "Hash map: key -> bucket via hash(key) % numBuckets",
+    "hash(key): sum of character codes, mod numBuckets",
+    "insert(key, value): if key already in its bucket, update the value",
+    "  else if the bucket is occupied: this is a collision (chaining)",
+    "  append {key, value} to the bucket",
+    "remove(key): if not found in its bucket, do nothing",
+    "  else delete {key, value} from the bucket",
+    "lookup(key): search the bucket for a matching key",
+    "done",
   ],
   code: {
-    java: "", // TODO
-    python: "", // TODO
+    java: `Map<String, Integer> map = new HashMap<>();
+map.put("a", 1);
+int value = map.get("a");
+map.remove("a");`,
+    python: `m = {}
+m["a"] = 1
+value = m.get("a")
+del m["a"]`,
   },
-  complexity: {
-    time: "TODO (insert/remove/lookup O(1) average, O(n) worst case)",
-    space: "TODO",
-  },
-  description: "TODO: short description of hash maps and how this demo handles collisions",
+  complexity: { time: "Insert/remove/lookup O(1) average, O(n) worst case", space: "O(n)" },
+  description:
+    "Keys are hashed to a bucket index. Multiple keys landing in the same bucket (a collision) are chained together in a small list.",
 };
