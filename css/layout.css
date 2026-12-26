@@ -77,6 +77,25 @@
   grid-area: stats;
 }
 
+/* Minimal starter styling for the sidebar nav built by js/main.js — grouped
+   by entry.category, one .nav-heading li per category. Ansah/Ampoti: feel
+   free to replace/extend this, it's just enough to make categories visually
+   distinguishable from clickable items. */
+.app-sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-heading {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-fg);
+  opacity: 0.6;
+  margin-top: var(--space-3);
+}
+
 @media (max-width: 768px) {
   /* TODO: responsive breakpoint rules */
 }
