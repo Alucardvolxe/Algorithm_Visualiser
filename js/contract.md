@@ -130,6 +130,40 @@ a distinct (smaller) generator that stores bare values instead of
 key/value pairs, but shares the same `hash(key, numBuckets)` helper so the
 bucket-index logic can't drift between the two.
 
+## Registry shape (decided — see #89, #90)
+
+Every entry in `js/algorithms/index.js`'s `algorithmRegistry` and
+`js/algorithms/dataStructures/index.js`'s `dataStructureRegistry` must follow
+this shape:
+
+```js
+{
+  category: "sorting" | "searching" | "graph" | "dataStructure",
+  run: /* the generator function */,
+  content: /* the matching js/content/*.js export */,
+  // data structures only:
+  kind: "linear" | "tree" | "hash",   // which renderer to use
+  ends: { start, end } | null,         // optional end labels (e.g. stack's "top")
+}
+```
+
+`category` is the one field every piece of UI should branch on instead of
+hardcoding algorithm/structure names or checking which file something was
+imported from — the sidebar nav (js/main.js) already builds itself by
+grouping both registries' entries on `entry.category`, so **any new
+algorithm or data structure that's added with this shape shows up in the
+sidebar automatically, with no sidebar code changes.** This is the whole
+point of the field: if you add something to either registry without
+`category` (or with an ad hoc replacement for it), it will not show up and
+you will have broken that guarantee for everyone else.
+
+This applies to every task that touches a registry entry or reads from one,
+including (but not limited to) T08 (bubble sort generator — register it in
+`algorithmRegistry` with this shape when it lands), T11 (bar renderer —
+read `entry.kind`/`entry.category` rather than assuming "sorting"), T13
+(controls — generic over any registry entry), T18/T29 (main.js/sidebar
+wiring — already built this way, see #90).
+
 ## Notes
 
 - Graph steps may leave `array` as `[]` since there is no flat array state; the graph
