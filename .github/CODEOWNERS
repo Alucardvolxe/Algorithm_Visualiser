@@ -6,10 +6,10 @@
 /js/contract.md               @Alucardvolxe
 /js/algorithms/graph/         @Alucardvolxe
 
-/js/algorithms/sorting/bubble.js      @github-username-kakuackah
-/js/algorithms/sorting/selection.js   @github-username-kakuackah
-/js/algorithms/sorting/insertion.js   @github-username-kakuackah
-/js/algorithms/sorting/quick.js       @github-username-kakuackah
+/js/algorithms/sorting/bubble.js      @Giordani-B
+/js/algorithms/sorting/selection.js   @Giordani-B
+/js/algorithms/sorting/insertion.js   @Giordani-B
+/js/algorithms/sorting/quick.js       @Giordani-B
 
 /js/algorithms/sorting/merge.js       @Orleans-Barnes
 /js/algorithms/searching/             @Orleans-Barnes

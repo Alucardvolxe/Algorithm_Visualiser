@@ -6,7 +6,7 @@ get the owner to review the PR.
 | Person        | GitHub            | Owns                                                                 |
 |----------------|-------------------|-----------------------------------------------------------------------|
 | Nortey (lead)  | @Alucardvolxe     | `js/main.js`, `js/contract.md`, `js/algorithms/graph/`, stats counters logic |
-| Kaku-Ackah     | TBD               | `js/algorithms/sorting/bubble.js`, `selection.js`, `insertion.js`, `quick.js` |
+| Kaku-Ackah     | @Giordani-B       | `js/algorithms/sorting/bubble.js`, `selection.js`, `insertion.js`, `quick.js` |
 | Barnes         | @Orleans-Barnes   | `js/algorithms/sorting/merge.js`, `js/algorithms/searching/`          |
 | Dwomoh         | @noobcoderopz101  | `js/engine/`                                                           |
 | Akharei        | @vakharei21       | `js/renderers/`                                                        |
@@ -15,6 +15,5 @@ get the owner to review the PR.
 | Oteng          | TBD               | `js/content/`                                                          |
 | Acheampong     | @acheampongdaniel720 | `tests/`, `docs/`, `README.md`                                    |
 
-TODO: confirm GitHub usernames for Kaku-Ackah and Oteng, and keep this in
-sync with `.github/CODEOWNERS`. There's also an unmapped collaborator on
-the repo, @Giordani-B — confirm who that is and add them to this table.
+TODO: confirm GitHub username for Oteng, and keep this in sync with
+`.github/CODEOWNERS`.
