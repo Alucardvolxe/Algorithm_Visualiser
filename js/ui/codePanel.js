@@ -16,7 +16,28 @@
  *    T74's scope decision — only the pseudocode pane highlights step.line.
  */
 
-export function createCodePanel(/* container */) {
+export function createCodePanel( container, lines ) {
   // TODO: implement
-  throw new Error("createCodePanel not implemented yet");
+  const list= document.createElement('ol');
+  for (const line of lines) {
+    const item= document.createElement('li');
+    item.textContent= line;
+    list.appendChild(item);
+  }
+  container.appendChild(list);
+
+function highlightLine(lineNumber) {
+  const items= container.querySelectorAll('li');
+  items.forEach((item, index) => {
+    if (index + 1 === lineNumber) {
+      item.classList.add('current-line');
+    } else {
+      item.classList.remove('current-line');
+    }
+  });
+  
+ }
+ 
+return {
+  highlightLine};
 }
