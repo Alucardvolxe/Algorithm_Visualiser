@@ -32,8 +32,8 @@
 
 #pseudocode-panel .current-line {
   /* TODO: highlight style for active pseudocode line */
-  border-left: 4px solid var(--color-accent);
-  background-color: var(--color-accent-light);
+ background-color:lightslategrey;
+  font-weight: bold;
 }
 
 .explanation-panel {
