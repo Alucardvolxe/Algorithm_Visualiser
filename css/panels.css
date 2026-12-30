@@ -25,12 +25,15 @@
   /* TODO */
 }
 
-.pseudocode-panel {
+#pseudocode-panel {
   /* TODO */
+  font-family: monospace;
 }
 
-.pseudocode-panel .current-line {
+#pseudocode-panel .current-line {
   /* TODO: highlight style for active pseudocode line */
+ background-color:lightslategrey;
+  font-weight: bold;
 }
 
 .explanation-panel {
