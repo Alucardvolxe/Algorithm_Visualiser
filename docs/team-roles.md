@@ -6,14 +6,14 @@ get the owner to review the PR.
 | Person        | GitHub            | Owns                                                                 |
 |----------------|-------------------|-----------------------------------------------------------------------|
 | Nortey (lead)  | @Alucardvolxe     | `js/main.js`, `js/contract.md`, `js/algorithms/graph/`, stats counters logic |
-| Kaku-Ackah     | TBD               | `js/algorithms/sorting/bubble.js`, `selection.js`, `insertion.js`, `quick.js` |
+| Kaku-Ackah     | @Giordani-B       | `js/algorithms/sorting/bubble.js`, `selection.js`, `insertion.js`, `quick.js` |
 | Barnes         | @Orleans-Barnes   | `js/algorithms/sorting/merge.js`, `js/algorithms/searching/`          |
-| Dwomoh         | TBD               | `js/engine/`                                                           |
+| Dwomoh         | @noobcoderopz101  | `js/engine/`                                                           |
 | Akharei        | @vakharei21       | `js/renderers/`                                                        |
 | Ansah          | @nanaabaansah282-dotcom | `css/base.css`, `css/layout.css`, `index.html` shell            |
 | Ampoti         | @kinkaed          | `js/ui/`, `css/panels.css`                                             |
 | Oteng          | TBD               | `js/content/`                                                          |
 | Acheampong     | @acheampongdaniel720 | `tests/`, `docs/`, `README.md`                                    |
 
-TODO: confirm GitHub usernames for Kaku-Ackah, Dwomoh and Oteng, and keep this in
-sync with `.github/CODEOWNERS`.
+TODO: confirm GitHub username for Oteng, and keep this in sync with
+`.github/CODEOWNERS`.
